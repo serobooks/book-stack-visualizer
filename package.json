@@ -1,0 +1,14 @@
+{
+  "name": "book-stack-visualizer",
+  "version": "1.0.0",
+  "description": "올해 읽은 책들을 쪽수와 판형에 비례하는 책등으로 책상 위에 쌓아 시각화하는 로컬 웹 앱",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "build": "node scripts/sync-core.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
