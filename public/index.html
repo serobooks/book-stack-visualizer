@@ -216,24 +216,21 @@
           <!-- 인터랙티브 책탑 & 빈티지 오크 원목 책상 -->
           <div id="stack-canvas-wrap" class="stack-canvas-wrap hidden">
             <div id="book-stack-layer" class="book-stack-layer"></div>
-            <div class="desk-surface" aria-hidden="true">
-              <div class="desk-contact-shadow"></div>
-              <svg class="desk-wood-svg" viewBox="0 0 960 112" preserveAspectRatio="none" focusable="false">
+            <div class="desk-surface">
+              <div class="desk-contact-shadow" aria-hidden="true"></div>
+              <svg class="desk-wood-svg" viewBox="0 0 960 112" preserveAspectRatio="none" focusable="false" aria-hidden="true">
                 <defs>
-                  <!-- 밝고 차분한 빈티지 오크 원목 톤 -->
-                  <linearGradient id="oakTopPlane" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#e5cda9" />
-                    <stop offset="100%" stop-color="#d4b58b" />
-                  </linearGradient>
-                  <linearGradient id="oakFrontEdge" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#c3a174" />
-                    <stop offset="42%" stop-color="#b48f62" />
-                    <stop offset="100%" stop-color="#9e7a4e" />
+                  <!-- 하나의 매끄러운 통원목 빈티지 오크 그라데이션 -->
+                  <linearGradient id="oakSingleSlab" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e3cba6" />
+                    <stop offset="28%" stop-color="#d4b58b" />
+                    <stop offset="72%" stop-color="#c09d70" />
+                    <stop offset="100%" stop-color="#a88356" />
                   </linearGradient>
                   <!-- 서재 창가 자연광 그라데이션 -->
                   <linearGradient id="sunlitWash" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#fff8eb" stop-opacity="0.16" />
-                    <stop offset="46%" stop-color="#fff9ee" stop-opacity="0.34" />
+                    <stop offset="0%" stop-color="#fff8eb" stop-opacity="0.14" />
+                    <stop offset="46%" stop-color="#fff9ee" stop-opacity="0.3" />
                     <stop offset="100%" stop-color="#6b4b28" stop-opacity="0.12" />
                   </linearGradient>
                   <!-- 미세한 목재 결 필터 -->
@@ -249,51 +246,52 @@
                   </filter>
                 </defs>
 
-                <!-- 1. 책상 상판 윗면 (살짝 내려다보는 원근감) -->
-                <rect x="0" y="0" width="960" height="32" fill="url(#oakTopPlane)" />
-                <!-- 2. 책상 앞면 두께 (원목 상판 모서리) -->
-                <rect x="0" y="32" width="960" height="80" fill="url(#oakFrontEdge)" />
-                <!-- 3. 미세 목재 파이버 텍스처 -->
-                <rect x="0" y="0" width="960" height="112" filter="url(#oakFineFiber)" opacity="0.65" />
-                <!-- 4. 상판-앞면 모서리 경계선 및 자연광 베벨 -->
-                <rect x="0" y="0" width="960" height="1.5" fill="#7c5d3a" opacity="0.34" />
-                <rect x="0" y="30.5" width="960" height="1.8" fill="#f6e6cc" opacity="0.72" />
-                <rect x="0" y="32.3" width="960" height="1.5" fill="#7a5834" opacity="0.28" />
+                <!-- 1. 단일 통원목 상판 -->
+                <rect x="0" y="0" width="960" height="112" fill="url(#oakSingleSlab)" />
+                <!-- 2. 미세 목재 파이버 텍스처 -->
+                <rect x="0" y="0" width="960" height="112" filter="url(#oakFineFiber)" opacity="0.62" />
+                <!-- 3. 상단 모서리 미세 음영 및 하이라이트 -->
+                <rect x="0" y="0" width="960" height="1.5" fill="#7c5d3a" opacity="0.36" />
+                <rect x="0" y="1.5" width="960" height="1.5" fill="#f7e9d2" opacity="0.48" />
 
-                <!-- 5. 가로로 흐르는 섬세한 오크 나뭇결 -->
+                <!-- 4. 판 전체에 자연스럽게 이어지는 가로 오크 나뭇결 -->
                 <g fill="none" stroke-linecap="round">
-                  <!-- 상판 윗면 결 -->
-                  <path d="M-20,9 C160,6 320,12 520,8 C700,5 830,11 980,8" stroke="#8b6940" stroke-width="1" opacity="0.24" />
-                  <path d="M-20,19 C190,22 360,15 580,20 C760,24 870,17 980,20" stroke="#7d5b34" stroke-width="1.2" opacity="0.22" />
-                  <path d="M-20,26 C140,24 310,28 500,25 C710,22 840,27 980,25" stroke="#fff4e0" stroke-width="0.9" opacity="0.26" />
-
-                  <!-- 앞면 오크 결 -->
-                  <path d="M-20,44 C150,40 290,49 460,44 C640,39 790,48 980,43" stroke="#73522d" stroke-width="1.5" opacity="0.24" />
-                  <path d="M-20,54 C140,58 280,48 450,55 C630,62 780,50 980,56" stroke="#856139" stroke-width="1.2" opacity="0.26" />
-                  <path d="M-20,65 C120,62 240,70 390,66 C560,61 720,71 980,64" stroke="#684927" stroke-width="1.7" opacity="0.22" />
-                  <path d="M-20,77 C170,81 330,72 510,78 C690,84 820,74 980,79" stroke="#785630" stroke-width="1.3" opacity="0.24" />
-                  <path d="M-20,89 C150,86 310,94 490,89 C670,84 810,92 980,88" stroke="#624322" stroke-width="1.6" opacity="0.22" />
-                  <path d="M-20,101 C180,104 360,97 560,102 C740,106 860,99 980,102" stroke="#573a1c" stroke-width="1.3" opacity="0.2" />
+                  <path d="M-20,12 C160,9 320,15 520,11 C700,8 830,14 980,11" stroke="#85633b" stroke-width="1.1" opacity="0.23" />
+                  <path d="M-20,24 C190,27 360,19 580,25 C760,29 870,21 980,24" stroke="#7a5832" stroke-width="1.3" opacity="0.22" />
+                  <path d="M-20,37 C150,33 290,42 460,37 C640,32 790,41 980,36" stroke="#73522d" stroke-width="1.5" opacity="0.24" />
+                  <path d="M-20,50 C140,54 280,44 450,51 C630,58 780,46 980,52" stroke="#856139" stroke-width="1.2" opacity="0.25" />
+                  <path d="M-20,63 C120,60 240,68 390,64 C560,59 720,69 980,62" stroke="#684927" stroke-width="1.7" opacity="0.22" />
+                  <path d="M-20,76 C170,80 330,71 510,77 C690,83 820,73 980,78" stroke="#785630" stroke-width="1.3" opacity="0.23" />
+                  <path d="M-20,89 C150,86 310,94 490,89 C670,84 810,92 980,88" stroke="#624322" stroke-width="1.5" opacity="0.21" />
+                  <path d="M-20,102 C180,105 360,98 560,103 C740,107 860,100 980,103" stroke="#573a1c" stroke-width="1.2" opacity="0.18" />
 
                   <!-- 밝은 결 하이라이트 -->
-                  <path d="M-20,49 C160,46 310,53 500,49 C690,45 830,52 980,48" stroke="#f7e8cf" stroke-width="1" opacity="0.24" />
-                  <path d="M-20,71 C140,68 300,75 490,71 C680,67 820,74 980,70" stroke="#f7e8cf" stroke-width="1" opacity="0.2" />
-                  <path d="M-20,94 C170,97 340,91 530,95 C720,99 850,92 980,95" stroke="#f7e8cf" stroke-width="0.9" opacity="0.16" />
+                  <path d="M-20,18 C140,16 310,21 500,18 C710,15 840,20 980,18" stroke="#f7e8cf" stroke-width="1" opacity="0.24" />
+                  <path d="M-20,43 C160,40 310,47 500,43 C690,39 830,46 980,42" stroke="#f7e8cf" stroke-width="1" opacity="0.22" />
+                  <path d="M-20,69 C140,66 300,73 490,69 C680,65 820,72 980,68" stroke="#f7e8cf" stroke-width="1" opacity="0.18" />
+                  <path d="M-20,94 C170,97 340,91 530,95 C720,99 850,92 980,95" stroke="#f7e8cf" stroke-width="0.9" opacity="0.15" />
                 </g>
 
-                <!-- 6. 은은한 오크 나이테 옹이 -->
+                <!-- 5. 은은한 오크 나이테 옹이 -->
                 <g fill="none" stroke="#6c4d2a">
-                  <ellipse cx="220" cy="70" rx="54" ry="7.5" stroke-width="1.3" opacity="0.15" />
-                  <ellipse cx="220" cy="70" rx="31" ry="4.2" stroke-width="1.1" opacity="0.18" />
-                  <ellipse cx="220" cy="70" rx="12" ry="1.8" stroke-width="1" opacity="0.22" />
-                  <ellipse cx="755" cy="57" rx="44" ry="6" stroke-width="1.2" opacity="0.14" />
-                  <ellipse cx="755" cy="57" rx="22" ry="3" stroke-width="1.1" opacity="0.17" />
-                  <ellipse cx="755" cy="57" rx="8" ry="1.4" stroke-width="1" opacity="0.2" />
+                  <ellipse cx="220" cy="64" rx="54" ry="7.5" stroke-width="1.3" opacity="0.15" />
+                  <ellipse cx="220" cy="64" rx="31" ry="4.2" stroke-width="1.1" opacity="0.18" />
+                  <ellipse cx="220" cy="64" rx="12" ry="1.8" stroke-width="1" opacity="0.22" />
+                  <ellipse cx="755" cy="48" rx="44" ry="6" stroke-width="1.2" opacity="0.14" />
+                  <ellipse cx="755" cy="48" rx="22" ry="3" stroke-width="1.1" opacity="0.17" />
+                  <ellipse cx="755" cy="48" rx="8" ry="1.4" stroke-width="1" opacity="0.2" />
                 </g>
 
-                <!-- 7. 창가 자연광 워시 -->
+                <!-- 6. 창가 자연광 워시 -->
                 <rect x="0" y="0" width="960" height="112" fill="url(#sunlitWash)" />
               </svg>
+              <p class="desk-credit">
+                © 2026 Kim Sero (<a
+                  href="https://www.instagram.com/sero_desk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >@sero_desk</a>)
+              </p>
             </div>
           </div>
         </div>

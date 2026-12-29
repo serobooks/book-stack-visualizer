@@ -154,31 +154,22 @@ export function exportBookStackToPng(layout, options = {}) {
   ctx.font = `400 12px ${SERIF_FONT}`;
   ctx.fillText(summary, width / 2, 108);
 
-  // 3. 밝고 따뜻한 빈티지 오크 원목 책상
-  // 3-1. 상판 윗면 (32px)
-  const topPlaneGrad = ctx.createLinearGradient(0, deskY, 0, deskY + 32);
-  topPlaneGrad.addColorStop(0, '#e5cda9');
-  topPlaneGrad.addColorStop(1, '#d4b58b');
-  ctx.fillStyle = topPlaneGrad;
-  ctx.fillRect(0, deskY, width, 32);
+  // 3. 밝고 따뜻한 빈티지 오크 단일 통원목 책상
+  const slabGrad = ctx.createLinearGradient(0, deskY, 0, height);
+  slabGrad.addColorStop(0, '#e3cba6');
+  slabGrad.addColorStop(0.28, '#d4b58b');
+  slabGrad.addColorStop(0.72, '#c09d70');
+  slabGrad.addColorStop(1, '#a88356');
+  ctx.fillStyle = slabGrad;
+  ctx.fillRect(0, deskY, width, deskH);
 
-  // 3-2. 앞면 두께 (80px)
-  const frontGrad = ctx.createLinearGradient(0, deskY + 32, 0, height);
-  frontGrad.addColorStop(0, '#c3a174');
-  frontGrad.addColorStop(0.42, '#b48f62');
-  frontGrad.addColorStop(1, '#9e7a4e');
-  ctx.fillStyle = frontGrad;
-  ctx.fillRect(0, deskY + 32, width, deskH - 32);
-
-  // 3-3. 상판-앞면 모서리 하이라이트 및 음영
-  ctx.fillStyle = 'rgba(124, 93, 58, 0.34)';
+  // 상단 모서리 미세 음영 및 하이라이트
+  ctx.fillStyle = 'rgba(124, 93, 58, 0.36)';
   ctx.fillRect(0, deskY, width, 1.5);
-  ctx.fillStyle = 'rgba(246, 230, 204, 0.72)';
-  ctx.fillRect(0, deskY + 30.5, width, 1.8);
-  ctx.fillStyle = 'rgba(122, 88, 52, 0.28)';
-  ctx.fillRect(0, deskY + 32.3, width, 1.5);
+  ctx.fillStyle = 'rgba(247, 233, 210, 0.48)';
+  ctx.fillRect(0, deskY + 1.5, width, 1.5);
 
-  // 3-4. 가로로 흐르는 섬세한 오크 나뭇결 & 은은한 나이테 옹이
+  // 3-2. 통원목 판 전체에 자연스럽게 이어지는 오크 나뭇결 & 옹이
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, deskY + 1, width, deskH - 1);
@@ -186,14 +177,14 @@ export function exportBookStackToPng(layout, options = {}) {
   ctx.lineCap = 'round';
 
   const darkGrains = [
-    { y: 9, amp: 2.0, phase: 0.4, lw: 1.0, alpha: 0.22 },
-    { y: 19, amp: 2.4, phase: 1.8, lw: 1.2, alpha: 0.2 },
-    { y: 44, amp: 3.4, phase: 0.9, lw: 1.5, alpha: 0.22 },
-    { y: 54, amp: 3.8, phase: 2.5, lw: 1.2, alpha: 0.24 },
-    { y: 66, amp: 3.5, phase: 1.2, lw: 1.7, alpha: 0.2 },
-    { y: 78, amp: 3.6, phase: 3.1, lw: 1.3, alpha: 0.22 },
-    { y: 90, amp: 3.2, phase: 0.6, lw: 1.6, alpha: 0.2 },
-    { y: 102, amp: 2.8, phase: 2.1, lw: 1.3, alpha: 0.18 },
+    { y: 12, amp: 2.2, phase: 0.4, lw: 1.1, alpha: 0.22 },
+    { y: 24, amp: 2.6, phase: 1.8, lw: 1.3, alpha: 0.21 },
+    { y: 37, amp: 3.2, phase: 0.9, lw: 1.5, alpha: 0.22 },
+    { y: 50, amp: 3.6, phase: 2.5, lw: 1.2, alpha: 0.23 },
+    { y: 63, amp: 3.4, phase: 1.2, lw: 1.6, alpha: 0.21 },
+    { y: 76, amp: 3.5, phase: 3.1, lw: 1.3, alpha: 0.22 },
+    { y: 89, amp: 3.1, phase: 0.6, lw: 1.5, alpha: 0.2 },
+    { y: 102, amp: 2.7, phase: 2.1, lw: 1.2, alpha: 0.17 },
   ];
 
   for (const g of darkGrains) {
@@ -212,10 +203,10 @@ export function exportBookStackToPng(layout, options = {}) {
   }
 
   const lightGrains = [
-    { y: 26, amp: 1.8, phase: 1.1, alpha: 0.24 },
-    { y: 49, amp: 2.8, phase: 0.7, alpha: 0.22 },
-    { y: 72, amp: 3.0, phase: 2.4, alpha: 0.18 },
-    { y: 95, amp: 2.6, phase: 3.8, alpha: 0.14 },
+    { y: 18, amp: 2.0, phase: 1.1, alpha: 0.23 },
+    { y: 43, amp: 2.7, phase: 0.7, alpha: 0.21 },
+    { y: 69, amp: 2.9, phase: 2.4, alpha: 0.17 },
+    { y: 94, amp: 2.5, phase: 3.8, alpha: 0.14 },
   ];
   for (const g of lightGrains) {
     const baseY = deskY + g.y;
@@ -230,8 +221,8 @@ export function exportBookStackToPng(layout, options = {}) {
   }
 
   const knots = [
-    { cx: width * 0.23, cy: deskY + 70, rx: 48, ry: 7 },
-    { cx: width * 0.79, cy: deskY + 57, rx: 40, ry: 5.5 },
+    { cx: width * 0.23, cy: deskY + 64, rx: 48, ry: 7 },
+    { cx: width * 0.79, cy: deskY + 48, rx: 40, ry: 5.5 },
   ];
   for (const k of knots) {
     for (const [s, a, lw] of [
@@ -368,6 +359,20 @@ export function exportBookStackToPng(layout, options = {}) {
     const fitted = fitText(ctx, item.book.title, Math.max(40, maxTitleWidth));
     ctx.fillText(fitted, x + 22, y + h / 2);
   }
+
+  // 4-2. 원목 책상 우측 하단 나무 각인(불박) 제작자 카피라이트
+  const creditText = '© 2026 Kim Sero (@sero_desk)';
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `500 11.5px ${MONO_FONT}`;
+  // 음각 아래쪽 미세 빛 반사 하이라이트
+  ctx.fillStyle = 'rgba(255, 245, 228, 0.45)';
+  ctx.fillText(creditText, width - 22, height - 14.2);
+  // 또렷하고 차분한 짙은 원목 잉크 톤
+  ctx.fillStyle = 'rgba(42, 25, 11, 0.84)';
+  ctx.fillText(creditText, width - 22, height - 15);
+  ctx.restore();
 
   // 5. PNG 파일 다운로드 트리거
   const link = document.createElement('a');
