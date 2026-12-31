@@ -68,6 +68,34 @@ describe('로컬 웹 앱 HTTP 서버 통합 테스트 (server)', () => {
     assert.match(coreRes.headers.get('content-type') || '', /javascript/);
   });
 
+  it('링크 미리보기용 Open Graph 메타 태그와 /og-image.jpg 섬네일 이미지를 정상 서빙한다', async () => {
+    const htmlRes = await fetch(`${baseUrl}/`);
+    assert.equal(htmlRes.status, 200);
+    const html = await htmlRes.text();
+
+    assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/i);
+    assert.match(html, /<meta\s+property="og:type"\s+content="website"/i);
+    assert.match(html, /<meta\s+property="og:title"\s+content="책으로 탑 쌓기 — 독서 아카이브"/i);
+    assert.match(html, /<meta\s+property="og:description"\s+content="[^"]+"/i);
+    assert.match(
+      html,
+      /<meta\s+property="og:url"\s+content="https:\/\/book-stack-visualizer\.vercel\.app\/"/i,
+    );
+    assert.match(
+      html,
+      /<meta\s+property="og:image"\s+content="https:\/\/book-stack-visualizer\.vercel\.app\/og-image\.jpg"/i,
+    );
+    assert.match(html, /<meta\s+property="og:image:width"\s+content="1200"/i);
+    assert.match(html, /<meta\s+property="og:image:height"\s+content="630"/i);
+    assert.match(html, /<meta\s+name="twitter:card"\s+content="summary_large_image"/i);
+
+    const imgRes = await fetch(`${baseUrl}/og-image.jpg`);
+    assert.equal(imgRes.status, 200);
+    assert.match(imgRes.headers.get('content-type') || '', /image\/jpeg/);
+    const imgBuf = Buffer.from(await imgRes.arrayBuffer());
+    assert.ok(imgBuf.length > 10_000, 'OG 이미지 크기가 비정상적으로 작습니다');
+  });
+
   it('API 키 저장 후 /api/lookup 요청으로 도서 쪽수와 판형을 반환한다', async () => {
     const saveRes = await fetch(`${baseUrl}/api/config`, {
       method: 'POST',
